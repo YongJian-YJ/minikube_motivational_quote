@@ -1,0 +1,13 @@
+[Unit]
+Description=Socat forward public port 80 to Minikube Ingress
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/socat TCP-LISTEN:80,fork TCP:192.168.49.2:80
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+

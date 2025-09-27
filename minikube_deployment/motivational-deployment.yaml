@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: motivational-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: motivational-app
+  template:
+    metadata:
+      labels:
+        app: motivational-app
+    spec:
+      containers:
+        - name: app
+          image: jerome0714/motivational_quote:latest
+          ports:
+            - containerPort: 5000

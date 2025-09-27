@@ -1,0 +1,15 @@
+[Unit]
+Description=Minikube Kubernetes Cluster
+After=network.target docker.service containerd.service
+Wants=docker.service containerd.service
+
+[Service]
+User=ubuntu
+Environment="KUBECONFIG=/home/ubuntu/.kube/config"
+ExecStart=/usr/local/bin/minikube start --driver=docker
+ExecStop=/usr/local/bin/minikube stop
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
